@@ -1,0 +1,21 @@
+# Data and generated files
+data/
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Airflow logs
+logs/
+airflow.log
+
+# Credentials and secrets
+.env
+*.key
+*.pem
+
+# IDE files
+.vscode/
