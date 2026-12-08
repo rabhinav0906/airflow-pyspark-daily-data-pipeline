@@ -23,7 +23,7 @@ def generate_data(batch_date=None):
     cursor = conn.cursor()
 
     try:
-        # Generate customers only if table is empty
+        # Generate 2000 customers only if table is empty
         cursor.execute("SELECT COUNT(*) FROM customers")
         customer_count = cursor.fetchone()[0]
 
@@ -37,7 +37,7 @@ def generate_data(batch_date=None):
 
             customers = [
                 (f"Customer_{i}", random.choice(cities))
-                for i in range(1, 201)
+                for i in range(1, 2001)
             ]
 
             cursor.executemany(
@@ -48,9 +48,9 @@ def generate_data(batch_date=None):
                 customers
             )
 
-            print("200 customers created.")
+            print("2000 customers created.")
 
-        # Generate products only if table is empty
+        # Generate 200 products only if table is empty
         cursor.execute("SELECT COUNT(*) FROM products")
         product_count = cursor.fetchone()[0]
 
@@ -72,11 +72,11 @@ def generate_data(batch_date=None):
 
             products = [
                 (
-                    name,
+                    f"{random.choice(product_names)}_{i}",
                     random.choice(categories),
                     round(random.uniform(500, 80000), 2)
                 )
-                for name in product_names
+                for i in range(1, 201)
             ]
 
             cursor.executemany(
@@ -87,7 +87,7 @@ def generate_data(batch_date=None):
                 products
             )
 
-            print("20 products created.")
+            print("200 products created.")
 
         # Check whether transactions already exist for this date
         cursor.execute(
@@ -113,9 +113,9 @@ def generate_data(batch_date=None):
             if not customer_ids or not product_ids:
                 raise ValueError("Customers or products table is empty.")
 
-            # Generate 40-50 transactions for this date
+            # Generate exactly 1000 transactions for this date
             rng = random.Random(batch_date.toordinal())
-            transaction_count = rng.randint(40, 50)
+            transaction_count = 1000
 
             transactions = [
                 (
