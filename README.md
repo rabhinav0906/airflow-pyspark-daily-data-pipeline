@@ -136,11 +136,11 @@ The `max_active_runs=1` setting prevents multiple DAG runs from executing simult
 
 With `catchup=False`, Airflow does not automatically create runs for all missed schedule intervals.
 
-### Airflow UI
+### Successful Runs
 
-The Airflow interface is used to monitor DAG runs, task status, execution logs, and failures.
+<img width="1831" height="619" alt="image" src="https://github.com/user-attachments/assets/4e377659-40c0-43aa-b64e-e3f54e4b8363" />
 
-![Successful Airflow Run](images/successful-run.png)
+<img width="1805" height="669" alt="image" src="https://github.com/user-attachments/assets/d3b461a0-d19c-428a-8209-d784a52868b3" />
 
 ---
 
@@ -152,7 +152,9 @@ The process tree helps visualize how the components execute on the system.
 
 ### Process Tree Screenshot
 
-![Process Tree](images/process-tree.png)
+<img width="1545" height="650" alt="image" src="https://github.com/user-attachments/assets/ba1732ef-2871-4d37-b5e7-5a03545f42a6" />
+
+<img width="1547" height="807" alt="image" src="https://github.com/user-attachments/assets/0b0422f4-3569-4025-aa82-efbbbd6f6f88" />
 
 ### Main Components
 
@@ -290,10 +292,6 @@ data/
 ```
 
 The `_SUCCESS` file indicates that the Spark output write operation completed successfully.
-
-### Output Screenshot
-
-![Generated Output Files](images/output-files.png)
 
 ### Output Columns
 
